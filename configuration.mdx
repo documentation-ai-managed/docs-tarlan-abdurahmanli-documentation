@@ -1,0 +1,160 @@
+---
+title: Configuration Options
+description: Detailed guide on customizing the documentation platform, including themes, integrations, and advanced settings.
+---
+
+## Overview
+
+Customize your Tarlan Abdurahmanli Documentation site to match your brand and requirements. Configure themes for visual appeal, set up integrations for analytics and search, and tweak advanced options for performance. Start with the basic theme settings and expand as needed.
+
+<Callout kind="tip">
+  Back up your configuration files before making changes to avoid disrupting your live site.
+</Callout>
+
+## Theme Customization
+
+Tailor the appearance using the theme configuration file. Set your primary color to `#3B82F6` and adjust fonts, logos, and layout options.
+
+<Columns cols={2}>
+  <Card title="Primary Color" icon="palette" href="#">
+    Define your brand color for buttons and accents.
+  </Card>
+  <Card title="Custom Logo" icon="image" href="#">
+    Upload your logo for header branding.
+  </Card>
+  <Card title="Font Families" icon="font" href="#">
+    Select Google Fonts or custom uploads.
+  </Card>
+  <Card title="Dark Mode" icon="moon" href="#">
+    Enable automatic dark mode detection.
+  </Card>
+</Columns>
+
+Follow these steps to apply a custom theme:
+
+<Steps>
+  <Step title="Edit Theme Config" icon="edit-3">
+    Open `theme.config.tsx` in your project root.
+  </Step>
+  <Step title="Set Brand Color" icon="palette">
+    Update the `primaryColor` property.
+
+````tsx
+// theme.config.tsx
+const config = {
+  primaryColor: '#3B82F6',
+  logo: '/logo.svg',
+  fonts: {
+    heading: 'Inter',
+    body: 'Inter',
+  },
+};
+````
+
+  </Step>
+  <Step title="Restart Server" icon="refresh-cw">
+    Run `npm run dev` to preview changes.
+  </Step>
+</Steps>
+
+## Integration Setup
+
+Connect third-party services for enhanced functionality. Choose from analytics, search, and feedback tools.
+
+<Tabs>
+  <Tab title="Analytics" icon="bar-chart-3">
+    Integrate Google Analytics or Plausible for tracking visitor metrics.
+
+    <CodeGroup tabs="JavaScript,YAML">
+````javascript
+// next.config.js
+module.exports = {
+  env: {
+    NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
+  },
+};
+````
+````yaml
+# .env.local
+NEXT_PUBLIC_GA_ID=GA_MEASUREMENT_ID
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Search" icon="search">
+    Add Algolia or built-in search.
+
+    <ParamField query="appId" param-type="string" required="true">
+      Your Algolia application ID.
+    </ParamField>
+    <ParamField query="apiKey" param-type="string" required="true">
+      Search-only API key.
+    </ParamField>
+
+    ```tsx
+    // theme.config.tsx
+    search: {
+      provider: 'algolia',
+      algolia: {
+        appId: '{APP_ID}',
+        apiKey: '{API_KEY}',
+      },
+    },
+    ```
+  </Tab>
+  <Tab title="Feedback" icon="message-circle">
+    Embed Canny or UserVoice widgets.
+  </Tab>
+</Tabs>
+
+## Advanced Options
+
+Fine-tune performance and behavior with these settings.
+
+<ExpandableGroup>
+  <Expandable title="Performance Tweaks" default-open="false">
+    Enable image optimization and caching.
+
+    ```javascript
+    // next.config.js
+    module.exports = {
+      images: {
+        domains: ['cdn.example.com'],
+        formats: ['image/webp', 'image/avif'],
+      },
+      experimental: {
+        optimizeCss: true,
+      },
+    };
+    ```
+
+    <Callout kind="alert">
+      Test caching headers after enabling to ensure `<1s` load times.
+    </Callout>
+  </Expandable>
+  <Expandable title="Custom CSS" default-open="true">
+    Override styles with a global CSS file.
+
+    ```css
+    /* globals.css */
+    :root {
+      --primary: #3B82F6;
+    }
+
+    .docs-container {
+      max-width: 1200px;
+    }
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+<Columns cols={3}>
+  <Card title="Next Steps" icon="arrow-right" href="/docs/deployment">
+    Deploy your configured site.
+  </Card>
+  <Card title="Troubleshooting" icon="help-circle" href="/docs/troubleshooting">
+    Common config issues and fixes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Programmatic configuration options.
+  </Card>
+</Columns>

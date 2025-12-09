@@ -1,0 +1,181 @@
+---
+title: Quick Start Guide
+description: A step-by-step guide to get started with the Tarlan Abdurahmanli Documentation platform, from account setup to creating your first document.
+---
+
+## Overview
+
+Get up and running with the Tarlan Abdurahmanli Documentation platform in minutes. This guide walks you through account creation, initial setup, and publishing your first document. You need only a web browser and a free account to begin.
+
+<Callout kind="tip">
+  Bookmark the [dashboard](https://docs.tarlan.dev/dashboard) for quick access after setup.
+</Callout>
+
+## Prerequisites
+
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Node.js `{>=18.0.0}` installed (for local development)
+
+Verify your Node.js version:
+
+```bash
+node --version
+```
+
+## Account Setup
+
+Follow these steps to create and verify your account.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit [docs.tarlan.dev/signup](https://docs.tarlan.dev/signup) and enter your email and password.
+
+    Choose a workspace name like `my-project-docs`.
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from `no-reply@tarlan.dev`. Click it to activate your account.
+  </Step>
+
+  <Step title="Access Dashboard" icon="layout-dashboard">
+    Log in at [docs.tarlan.dev](https://docs.tarlan.dev). You see the workspace dashboard.
+  </Step>
+</Steps>
+
+## Initial Configuration
+
+Configure your workspace settings for optimal document creation.
+
+<Tabs>
+  <Tab title="Global Settings" icon="settings">
+    In the dashboard, navigate to **Settings > Workspace**.
+
+    Set your brand color to `#3B82F6` and default theme to "light".
+
+    <Image
+      src="https://example.com/workspace-settings.png"
+      alt="Workspace settings panel with brand color input"
+      width="800"
+      height="400"
+    />
+  </Tab>
+
+  <Tab title="API Key (Optional)" icon="key">
+    Generate an API key for integrations.
+
+    ```bash
+    curl -X POST https://api.tarlan.dev/v1/keys \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"name": "Docs CLI"}'
+    ```
+
+    Store it securely as `TARLAN_API_KEY`.
+  </Tab>
+</Tabs>
+
+## Install CLI Tool
+
+Install the Tarlan CLI for local editing and previews.
+
+<CodeGroup tabs="npm,yarn,pnpm">
+  ```bash
+  npm install -g @tarlan/docs-cli
+  ```
+  ```bash
+  yarn global add @tarlan/docs-cli
+  ```
+  ```bash
+  pnpm add -g @tarlan/docs-cli
+  ```
+</CodeGroup>
+
+Initialize a local project:
+
+```bash
+tarlan init my-docs-site
+cd my-docs-site
+tarlan dev
+```
+
+Your site previews at `http://localhost:3000`.
+
+<Callout kind="info">
+  The CLI syncs changes to your cloud workspace automatically.
+</Callout>
+
+## Create Your First Document
+
+Build and publish a quickstart page.
+
+<Steps>
+  <Step title="Create File" icon="file-plus">
+    In your local project, add `quickstart.mdx`:
+
+    ````mdx
+    ---
+    title: My First Doc
+    description: Hello world!
+    ---
+
+    ## Hello World
+
+    This is my first document.
+    ````
+  </Step>
+
+  <Step title="Preview Locally" icon="eye">
+    Run `tarlan dev` and view at `localhost:3000/quickstart`.
+  </Step>
+
+  <Step title="Publish" icon="upload-cloud">
+    Commit and push:
+
+    ```bash
+    git add .
+    git commit -m "Add quickstart"
+    tarlan deploy
+    ```
+
+    Your document goes live at `https://docs.tarlan.dev/my-project-docs/quickstart`.
+  </Step>
+</Steps>
+
+```mermaid
+sequenceDiagram
+  participant U as You
+  participant CLI as Tarlan CLI
+  participant C as Cloud
+  U->>CLI: tarlan init
+  CLI->>C: Create workspace
+  U->>CLI: tarlan dev
+  CLI->>U: Local preview
+  U->>CLI: tarlan deploy
+  CLI->>C: Publish docs
+  C->>U: Live URL
+```
+
+## Next Steps
+
+Explore more features to enhance your documentation.
+
+<Columns cols={3}>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Integrate with REST APIs using `{ParamField}` components.
+  </Card>
+
+  <Card title="Advanced Themes" icon="palette" href="/docs/themes">
+    Customize layouts with brand color `#3B82F6`.
+  </Card>
+
+  <Card title="Collaboration" icon="users" href="/docs/teams">
+    Invite team members to co-edit documents.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Port conflict?** Run `tarlan dev --port 3001`.
+  - **Deploy fails?** Check `TARLAN_API_KEY` environment variable.
+  - **Need help?** Join the [Discord community](https://discord.tarlan.dev).
+</Expandable>

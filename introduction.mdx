@@ -1,0 +1,109 @@
+---
+title: Welcome to Tarlan Abdurahmanli Documentation
+description: An overview of the Tarlan Abdurahmanli Documentation platform, its purpose, and how it helps users create and manage documentation effectively.
+---
+
+## Overview
+
+Tarlan Abdurahmanli Documentation empowers you to build stunning, interactive documentation sites using MDX. You create rich pages with components like Cards, Steps, and Tabs without writing custom React code. The platform handles rendering, SEO, and deployment, so you focus on content.
+
+This documentation guides you through setup, component usage, and best practices. Whether you document APIs, tutorials, or products, you gain tools for engaging user experiences.
+
+## Key Features
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Use `<Steps>`, `<Tabs>`, and `<Callout>` to create dynamic guides that keep users engaged.
+  </Card>
+  <Card title="MDX-Powered" icon="file-text" href="/docs/mdx-syntax">
+    Write in familiar Markdown with JSX superpowers. Embed code blocks, diagrams, and media seamlessly.
+  </Card>
+  <Card title="Fast Deployment" icon="rocket" href="/docs/deployment">
+    Deploy to Vercel, Netlify, or GitHub Pages in one click. Automatic builds on every commit.
+  </Card>
+</Columns>
+
+## Benefits for You
+
+You save time with pre-built components that parse perfectly. No more debugging JSX errors or escaping special characters like `{` or `<`. The platform enforces syntax rules for error-free output.
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Document APIs with `<Request>` and `<Response>` components. Include realistic examples like this authentication flow:
+
+    <CodeGroup tabs="JavaScript,Python">
+```javascript
+const response = await fetch('/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'user@example.com', password: 'securepass' })
+});
+```
+```python
+import requests
+response = requests.post('/api/auth/login', json={
+    'email': 'user@example.com',
+    'password': 'securepass'
+})
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Product Managers" icon="users">
+    Showcase features with `<Columns>` and `<Card>`. Target audiences like developers and marketers with tailored content.
+  </Tab>
+  <Tab title="Technical Writers" icon="book-open">
+    Structure pages with proper headings (H2 first) and frontmatter. Ensure self-contained pages following EPPO principles.
+  </Tab>
+</Tabs>
+
+## Who Uses This Platform
+
+| Audience          | Use Case                          | Key Components                  |
+|-------------------|-----------------------------------|---------------------------------|
+| Developers        | API docs, SDK guides              | `<Request>`, `<ParamField>`     |
+| Technical Writers | Tutorials, how-tos                | `<Steps>`, `<Tabs>`             |
+| Product Teams     | Feature overviews, changelogs     | `<Update>`, `<Columns>`         |
+| Open Source       | READMEs, contribution guides      | `<CodeGroup>`, `<Expandable>`   |
+
+<Callout kind="tip">
+  Start small: Create your first page with frontmatter, then add one component at a time.
+</Callout>
+
+## Get Started in Minutes
+
+<Steps>
+  <Step title="Set Up Project" icon="folder">
+    Initialize your repo:
+
+````bash
+npx create-mdx-docs@latest my-docs
+cd my-docs
+````
+
+  </Step>
+  <Step title="Edit introduction.mdx" icon="edit-3">
+    Add YAML frontmatter and H2 headings. Use double quotes for JSX attributes.
+  </Step>
+  <Step title="Add Components" icon="plus">
+    Insert `<Columns cols={3}>` with `<Card>` children for feature grids.
+  </Step>
+  <Step title="Deploy" icon="globe">
+    Connect to Vercel: `vercel --prod`.
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Target Audience Details" default-open="false">
+
+    Developers integrate code snippets effortlessly. Product managers highlight benefits visually. Technical writers ensure accessibility with alt text and proper hierarchy.
+
+    ```mermaid
+    graph TD
+        A[You Start] --> B[Write MDX]
+        B --> C[Add Components]
+        C --> D[Deploy Site]
+        D --> E[Users Engage]
+    ```
+
+  </Expandable>
+</ExpandableGroup>

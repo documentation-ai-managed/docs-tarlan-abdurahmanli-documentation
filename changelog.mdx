@@ -1,0 +1,151 @@
+---
+title: Changelog
+description: History of updates and changes to the Tarlan Abdurahmanli Documentation platform, highlighting new features and improvements.
+---
+
+## Overview
+
+Stay updated with the latest releases of the Tarlan Abdurahmanli Documentation platform. You review changes here to understand new features, improvements, bug fixes, and any breaking changes. Upgrade promptly to access enhanced performance and security.
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#v1-2-0">
+    v1.2.0 - Enhanced editing tools.
+  </Card>
+  <Card title="Previous" icon="package" href="#v1-1-0">
+    v1.1.0 - Security updates.
+  </Card>
+  <Card title="Initial" icon="rocket" href="#v1-0-0">
+    v1.0.0 - Core launch.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Check your current version with `npx tarlan-docs --version`. Upgrade using the steps below.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for multi-user editing sessions.
+- Introduced dark mode toggle with automatic system preference detection.
+
+## Improvements
+
+- Optimized page load times by `>30%` through better asset bundling.
+- Enhanced search with fuzzy matching for developer terms like `{API_KEY}`.
+
+## Bug Fixes
+
+- Fixed markdown parsing errors with nested `{}` braces.
+- Resolved mobile navigation drawer glitches.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "security"]}>
+
+## Security Fixes
+
+- Patched potential XSS vulnerabilities in user-generated content rendering.
+
+## Bug Fixes
+
+- Corrected `<ParamField>` component attribute validation.
+- Improved `<Steps>` icon rendering consistency across browsers.
+
+## Improvements
+
+- Added keyboard navigation support for `<Tabs>` components.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Launched core MDX component library including `<Callout>`, `<Card>`, and `<Columns>`.
+- Integrated Mermaid diagram support via code blocks.
+
+## Breaking Changes
+
+- Updated attribute syntax: Use double quotes for strings, e.g., `title="Text"`.
+- Removed legacy single-quote support in JSX props.
+
+## Initial Setup
+
+- Full installation guide available in quickstart docs.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade your Tarlan Abdurahmanli Documentation instance safely.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Create a full backup of your docs directory.
+
+    ```
+    tar -czf docs-backup.tar.gz docs/
+    ```
+  </Step>
+  <Step title="Update Package" icon="download">
+    Install the latest version.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install tarlan-docs@latest
+    ````
+    ````bash
+    yarn add tarlan-docs@latest
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Review and update your configuration for breaking changes.
+
+    <Tabs>
+      <Tab title="v1.2.0 Migration" icon="arrow-right">
+        Update icon attributes to use quoted strings:
+
+        ````javascript
+        // Old
+        <Card icon={star} />
+
+        // New
+        <Card icon="star" />
+        ````
+      </Tab>
+      <Tab title="v1.1.0 Migration" icon="shield">
+        Enable security headers in `next.config.js`:
+
+        ````javascript
+        module.exports = {
+          headers: () => [
+            {
+              source: '/(.*)',
+              headers: [
+                { key: 'X-Content-Type-Options', value: 'nosniff' },
+              ],
+            },
+          ],
+        };
+        ````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Test & Deploy" icon="check-circle">
+    Run tests and deploy.
+
+    ```
+    npm run test:docs
+    npm run deploy
+    ```
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Full Migration Details" default-open="false">
+    For v1.0.0 users, note the shift from H1 headings to frontmatter titles. Always start content with H2 (`##`). Review all `{}` and `<>` escapes in prose.
+  </Expandable>
+</ExpandableGroup>

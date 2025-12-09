@@ -1,0 +1,126 @@
+---
+title: Core Concepts
+description: Explanation of fundamental concepts and features of the Tarlan Abdurahmanli Documentation platform to understand its architecture and capabilities.
+---
+
+## Overview
+
+Understand the core concepts of the Tarlan Abdurahmanli Documentation platform to build and maintain high-quality docs effectively. You organize content with structured MDX files, manage versions through Git integration, and collaborate seamlessly with teams. These fundamentals enable scalable documentation workflows.
+
+<Columns cols={3}>
+  <Card title="Document Structure" icon="file-text" href="#document-structure">
+    Learn how to structure MDX files for optimal rendering and navigation.
+  </Card>
+  <Card title="Versioning Basics" icon="git-branch" href="#versioning-basics">
+    Control document versions with Git-based branching and tagging.
+  </Card>
+  <Card title="Collaboration Features" icon="users" href="#collaboration-features">
+    Enable real-time editing and reviews with integrated tools.
+  </Card>
+</Columns>
+
+## Document Structure
+
+You structure documents using MDX files with YAML frontmatter, headings, and components. Start every file with frontmatter for metadata, then use H2 headings for sections. Components like `<Callout>` and `<Steps>` add interactivity.
+
+<Steps>
+  <Step title="Create Frontmatter" icon="edit-3">
+    Add YAML at the top:
+
+    ```yaml
+    ---
+    title: Your Page Title
+    description: Brief summary here
+    ---
+    ```
+  </Step>
+  <Step title="Add Headings" icon="heading">
+    Begin content with `## Overview` to maintain hierarchy without H1.
+  </Step>
+  <Step title="Insert Components" icon="layers">
+    Use JSX components for rich content, like `<Columns cols={2}>`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always escape special characters like `{variable}` or `<Component>` with backticks in prose to prevent parsing errors.
+</Callout>
+
+## Versioning Basics
+
+Version your docs using Git branches and tags. Create feature branches for changes, merge via pull requests, and tag releases like `v1.0.0`.
+
+<Tabs>
+  <Tab title="Branching Workflow" icon="git-branch">
+    Follow this process:
+
+    1. Create branch: `git checkout -b feature/docs-update`
+    2. Commit changes: `git commit -m "Add core concepts"`
+    3. Push and open PR: `git push origin feature/docs-update`
+
+    Use semantic versioning for tags: `git tag v2.1.0 && git push --tags`.
+  </Tab>
+  <Tab title="Code Example" icon="code">
+    ```bash
+    # Install CLI tool
+    npm install @tarlan/docs-cli
+
+    # Bump version and publish
+    npx docs-cli version patch
+    npx docs-cli publish
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch latest versioned docs
+  const docs = await fetchDocs({ version: 'v2.1.0' });
+  console.log(docs.structure);
+  ```
+  ```python
+  # Fetch latest versioned docs
+  import requests
+  response = requests.get('/api/docs', params={'version': 'v2.1.0'})
+  docs = response.json()
+  print(docs['structure'])
+  ```
+</CodeGroup>
+
+## Collaboration Features
+
+Enable team collaboration with real-time editing, comments, and approvals. Integrate with GitHub for pull requests and use built-in previews.
+
+<ExpandableGroup>
+  <Expandable title="Real-Time Editing" default-open="true">
+    Multiple users edit simultaneously. Changes sync instantly, with conflict resolution via operational transforms.
+
+    ```javascript
+    import { Editor } from '@tarlan/docs-editor';
+
+    const editor = new Editor({
+      docId: 'concepts',
+      collab: true
+    });
+    ```
+  </Expandable>
+  <Expandable title="Review Workflow">
+    Assign reviewers to PRs. Use inline comments and `@mentions` for feedback.
+
+    | Feature          | Description                     |
+    |------------------|---------------------------------|
+    | Inline Comments  | Highlight text for discussion   |
+    | Approvals        | Require 2 approvals before merge|
+    | Notifications    | Email/Slack alerts on changes   |
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Draft Doc] --> B[Real-Time Edit]
+    B --> C[Review PR]
+    C --> D[Merge & Publish]
+    D --> E[Versioned Site]
+```
+
+These concepts form the foundation. Apply them to create maintainable, collaborative documentation sites.
